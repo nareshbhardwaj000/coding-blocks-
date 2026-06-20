@@ -1,0 +1,34 @@
+package function;
+import java.util.*;
+public class isArmstrongNumber {
+    public static void main(String args[]){
+        Scanner sc= new Scanner(System.in);
+        int n= sc.nextInt();
+      System.out.print(IsArm(n));
+
+    }
+    public static boolean IsArm( int n){
+        int c= countdigit(n);
+        int sum=0;
+        int p=n;
+        while(n>0){
+     int rem= n%10;
+     sum=(int)(sum+Math.pow(rem,c));
+      n=n/10;
+        }
+        if(sum==n){
+            return true;
+        }
+        else{
+            return false;
+        }
+    }
+    public static int countdigit(int n){
+         int count=0;
+   while(n>0){
+        count++;
+        n=n/10;
+      }
+      return count;
+    }
+}
